@@ -36,10 +36,15 @@ scilore = "scilore.cli:run"
 # scopus = "scilore_connector_scopus:ScopusConnector"
 
 [project.urls]
-Homepage = "https://github.com/sci-lore/scilore-core"
+Homepage = "https://sci-lore.github.io"
+Source = "https://github.com/sci-lore/scilore-core"
+Issues = "https://github.com/sci-lore/scilore-core/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/scilore"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["examples", ".github", "dist"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -7,7 +7,14 @@ are thin layers over it, so people and agents see the same data and rules.
 
 > Status: proof of concept (v0.1). Single user, localhost only, no auth.
 
-## Install (dev)
+## Install
+
+```bash
+pip install scilore               # or: uv tool install scilore
+pip install "scilore[semantic]"   # optional: hybrid (BM25 + vector) search via fastembed
+```
+
+### Development
 
 ```bash
 pip install -e ".[dev]"          # or: uv pip install -e ".[dev]"
