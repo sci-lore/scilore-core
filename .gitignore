@@ -11,3 +11,8 @@ scilore.db*
 scilore.toml
 notes/
 pdfs/
+
+# the sample library is committed on purpose (PDFs left out: they are other authors' papers)
+!examples/demo-library/scilore.db
+!examples/demo-library/scilore.toml
+!examples/demo-library/notes/

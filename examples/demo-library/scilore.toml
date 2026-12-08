@@ -1,0 +1,14 @@
+# SciLore library settings. Everything in this folder (SQLite index, Markdown notes, PDFs)
+# is your knowledge base: back it up with git or Syncthing.
+
+[library]
+name = "SciLore demo"
+
+[network]
+# Optional. Used for the Crossref polite pool and required by Unpaywall (open-access PDFs).
+# email = "you@example.org"
+
+[search]
+# "none" = full-text (BM25) only. Install `scilore[semantic]` and set e.g.
+# embedder = "fastembed:BAAI/bge-small-en-v1.5" for hybrid search.
+embedder = "none"
