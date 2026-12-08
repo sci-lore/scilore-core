@@ -1,5 +1,7 @@
 # SciLore core
 
+[![PyPI](https://img.shields.io/pypi/v/scilore)](https://pypi.org/project/scilore/) [![Python](https://img.shields.io/pypi/pyversions/scilore)](https://pypi.org/project/scilore/) [![CI](https://github.com/sci-lore/scilore-core/actions/workflows/ci.yml/badge.svg)](https://github.com/sci-lore/scilore-core/actions/workflows/ci.yml)
+
 Local-first knowledge base for researchers. Papers, datasets, benchmarks, code, projects, ideas, venues and
 people are nodes of one graph with typed links and Markdown notes. This package is the **core**: the Python
 library, the `scilore` CLI and the local HTTP API. The MCP server (`scilore-mcp`) and the web UI (`scilore-web`)
@@ -12,7 +14,11 @@ are thin layers over it, so people and agents see the same data and rules.
 ```bash
 pip install scilore               # or: uv tool install scilore
 pip install "scilore[semantic]"   # optional: hybrid (BM25 + vector) search via fastembed
+pip install scilore-mcp           # optional: MCP server for Claude and other agents (pulls in scilore)
 ```
+
+The web UI is not a Python package: clone [scilore-web](https://github.com/sci-lore/scilore-web) and pass it
+to `scilore serve --web-dir` (see below).
 
 ### Development
 
@@ -38,7 +44,8 @@ scilore note vaswani2017attention -a "Key idea, see [[devlin2018bert]]"   # [[li
 scilore search "retrieval benchmark distractors"
 scilore export bibtex -p rag-distractors -o refs.bib
 scilore log && scilore undo                 # journal + undo of the last batch
-scilore serve --web-dir ../scilore-web      # http://127.0.0.1:8765
+git clone https://github.com/sci-lore/scilore-web
+scilore serve --web-dir scilore-web         # web UI + API on http://127.0.0.1:8765
 ```
 
 ## Library folder (one folder = whole knowledge base, F30)
