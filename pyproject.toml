@@ -44,7 +44,7 @@ Issues = "https://github.com/sci-lore/scilore-core/issues"
 packages = ["src/scilore"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["examples", ".github", "dist"]
+only-include = ["src", "tests", "docs", "README.md", "CONTRIBUTING.md", "LICENSE", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
