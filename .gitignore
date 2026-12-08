@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# never commit a personal library into the code repo
+scilore.db*
+scilore.toml
+notes/
+pdfs/
