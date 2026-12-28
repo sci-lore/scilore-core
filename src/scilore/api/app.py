@@ -77,15 +77,16 @@ def create_app(library: Library, web_dir: Path | None = None) -> FastAPI:
 
     @app.get("/api/meta")
     def meta():
-        return {
-            "version": __version__, "library": str(library.root), "name": library.settings.name,
-            "entity_types": ENTITY_TYPES, "link_types": LINK_TYPES, "read_statuses": READ_STATUSES,
-            "venue_dates": VENUE_DATES, "type_fields": TYPE_FIELDS, "has_source": sorted(HAS_SOURCE),
-            "stats": library.stats(),
-            "semantic_search": library.settings.embedder != "none",
-            "reading": len(library.list("paper", read_status="reading", limit=10_000)),
-            "due_soon": len(library.upcoming(30)),
-        }
+        with lock:
+            return {
+                "version": __version__, "library": str(library.root), "name": library.settings.name,
+                "entity_types": ENTITY_TYPES, "link_types": LINK_TYPES, "read_statuses": READ_STATUSES,
+                "venue_dates": VENUE_DATES, "type_fields": TYPE_FIELDS, "has_source": sorted(HAS_SOURCE),
+                "stats": library.stats(),
+                "semantic_search": library.settings.embedder != "none",
+                "reading": len(library.list("paper", read_status="reading", limit=10_000)),
+                "due_soon": len(library.upcoming(30)),
+            }
 
     @app.get("/api/entities")
     def list_entities(type: str | None = None, inbox: bool | None = None, review: str | None = None,
@@ -132,7 +133,8 @@ def create_app(library: Library, web_dir: Path | None = None) -> FastAPI:
 
     @app.get("/api/entities/{ref}/pdf")
     def get_pdf(ref: str):
-        e = library.get(ref)
+        with lock:
+            e = library.get(ref)
         if not e.get("pdf_path"):
             raise HTTPException(404, "no PDF")
         path = (library.root / e["pdf_path"]).resolve()
@@ -188,7 +190,8 @@ def create_app(library: Library, web_dir: Path | None = None) -> FastAPI:
 
     @app.get("/api/export/bibtex", response_class=PlainTextResponse)
     def export_bibtex(project: str | None = None, tag: str | None = None):
-        return bibtex.export(library.list("paper", project=project, tag=tag, limit=100_000))
+        with lock:
+            return bibtex.export(library.list("paper", project=project, tag=tag, limit=100_000))
 
     if web_dir and Path(web_dir).is_dir():
         app.mount("/", StaticFiles(directory=web_dir, html=True), name="web")
